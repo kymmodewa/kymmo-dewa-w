@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-t+dNTsu1KcfVdzKAZkzy+Tfn1Rvl+jPBPU+rZ1ILoNA=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-mGQisQhxtWp7mB1nU4PhYovCLqTOKCC/3da1FEyjC8s=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-tH+h4gQXaxzI3OHZG98UBYYS7dQc5zTtJy3h+HNM29c=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-mGQisQhxtWp7mB1nU4PhYovCLqTOKCC/3da1FEyjC8s=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
 <script id="guard">(function(){
   var BAD='iframe,frame,frameset,object,embed,applet,ins,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="adsbox"],[id*="taboola"],[id*="outbrain"],[class*="popunder"],[id*="popunder"]';
   var HOST=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -247,6 +247,10 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   var d=document,root=d.documentElement,box=d.getElementById('intro');
   function rmEb(){var e=d.getElementById('eb');if(e)e.remove();}
   if(!box){window.__introBusy=false;rmEb();return;}
+  // sudah pernah lihat intro di tab ini (refresh)? langsung lewati
+  var seen=false;try{seen=sessionStorage.getItem('cac-intro')==='1';}catch(e){}
+  if(seen){window.__introBusy=false;box.remove();rmEb();return;}
+  function markSeen(){try{sessionStorage.setItem('cac-intro','1');}catch(e){}}
   var v=d.getElementById('iv'),snd=d.getElementById('iSnd'),bar=d.getElementById('ip'),tt=d.getElementById('tt');
   var done=false,shown=false,started=false,TT_AT=2.0,failsafe=null,ttTimer=null;
   root.classList.add('intro-lock');window.__introBusy=true;
@@ -254,7 +258,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   var n=0;tt.querySelectorAll('.tl').forEach(function(l){l.dataset.w.split('').forEach(function(c){var s=d.createElement('span');s.textContent=c;s.style.setProperty('--i',n++);l.appendChild(s);});});
   function showTitle(){if(shown||done)return;shown=true;tt.classList.add('on');}
   function end(){
-    if(done)return;done=true;rmEb();
+    if(done)return;done=true;markSeen();rmEb();
     clearTimeout(failsafe);clearTimeout(ttTimer);
     box.classList.add('out');root.classList.remove('intro-lock');window.__introBusy=false;
     if(window.__afterIntro)requestAnimationFrame(function(){window.__afterIntro&&window.__afterIntro();});
@@ -275,7 +279,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
     if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';
   });
   v.addEventListener('playing',function(){
-    if(started)return;started=true;openedAt=openedAt||performance.now();
+    if(started)return;started=true;markSeen();openedAt=openedAt||performance.now();
     if(!v.muted)hint('Ketuk di mana saja untuk melewati');
     clearTimeout(failsafe);
     // jaga-jaga kalau 'timeupdate' tidak jalan: tulisan tetap muncul
