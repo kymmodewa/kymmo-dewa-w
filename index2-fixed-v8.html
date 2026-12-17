@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KcCvNuqfzLNg0nupENn53NTlqslPRSP4ouTBqve0K7A=' 'sha256-RjFgB4+0y0MVFTBv95TII45w3zCSR3RgIS1CnX4qtDE=' 'sha256-eQLbL5KR8NXDdziU5BnjcXON5ujNULJu1Nn5+riupn4=' 'sha256-LCg+voBhjMyOwe9xQygPQlxgiWexDeV3VzEXHGv+i6o=' 'sha256-qdDGqw1tFIld2P0qv8Utq5mxNwBDG23ubJDs8lOgdp0=' 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-twn9TqxWzjM2ElxpHZ+NMHYZ/mIMs4xo62Y8ZaDFamU=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-8/RbVktAnEWogCVuYrN3CZ/ilDa33fUS6HslBcEUfbc=' 'sha256-pibm0OCJAlyWq8WqTJW52LQnhSMWlrIHQ+y02NMpfPI=' 'sha256-DmJcucYBSgCNVtBBrNeVCExkKYgxKiuZUBL4/lIR/0Y=' 'sha256-Ue3oh7acLcmJ7GWS59V2Xdxdb90Ht4fDryAr1tUDzxw=' 'sha256-BHywRs/9KUzlAZoJZsSmvxv1xECGEhLD+EDaCEpyyI4=' 'sha256-gjgqMU/yeRDQU3D0pTCRnU4bZav5GoVL1iQCw+LUhhQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KcCvNuqfzLNg0nupENn53NTlqslPRSP4ouTBqve0K7A=' 'sha256-RjFgB4+0y0MVFTBv95TII45w3zCSR3RgIS1CnX4qtDE=' 'sha256-eQLbL5KR8NXDdziU5BnjcXON5ujNULJu1Nn5+riupn4=' 'sha256-LCg+voBhjMyOwe9xQygPQlxgiWexDeV3VzEXHGv+i6o=' 'sha256-qdDGqw1tFIld2P0qv8Utq5mxNwBDG23ubJDs8lOgdp0=' 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-twn9TqxWzjM2ElxpHZ+NMHYZ/mIMs4xo62Y8ZaDFamU=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-8/RbVktAnEWogCVuYrN3CZ/ilDa33fUS6HslBcEUfbc=' 'sha256-pibm0OCJAlyWq8WqTJW52LQnhSMWlrIHQ+y02NMpfPI=' 'sha256-USqkdPVF3IZxxV4Ue7Wnl1MBAElxwcAidSWd/cDZuJU=' 'sha256-Ue3oh7acLcmJ7GWS59V2Xdxdb90Ht4fDryAr1tUDzxw=' 'sha256-BHywRs/9KUzlAZoJZsSmvxv1xECGEhLD+EDaCEpyyI4=' 'sha256-gjgqMU/yeRDQU3D0pTCRnU4bZav5GoVL1iQCw+LUhhQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
 <script id="guard">(function(){
   var BAD='iframe,frame,frameset,object,embed,applet,ins,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="adsbox"],[id*="taboola"],[id*="outbrain"],[class*="popunder"],[id*="popunder"]';
   var HOST=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -1360,7 +1360,7 @@ const QR_TF="";</script>
   var d=document,box=d.getElementById('ch');
   function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
-  if(!box||st('ch-joined')||ss('ch-seen'))return;
+  if(!box)return;
   function esc(e){if(e.key==='Escape')hide();}
   function hide(){box.classList.remove('on');box.setAttribute('aria-hidden','true');d.removeEventListener('keydown',esc);}
   function show(){
@@ -1375,7 +1375,7 @@ const QR_TF="";</script>
   box.onclick=function(e){if(e.target===box)hide();};
   d.getElementById('chJ').addEventListener('click',function(){st('ch-joined','1');setTimeout(hide,200);});
   var n=0,iv=setInterval(function(){
-    if(++n>600){clearInterval(iv);return;}
+    if(++n>4000){clearInterval(iv);return;}
     if(window.__introBusy)return;
     clearInterval(iv);setTimeout(show,1500);
   },300);
