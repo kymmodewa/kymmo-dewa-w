@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-twn9TqxWzjM2ElxpHZ+NMHYZ/mIMs4xo62Y8ZaDFamU=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-HMeGgmGpNqsOkQPuZZExfOQfRmxnHy4/Rz3tmTDtlVc=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-twn9TqxWzjM2ElxpHZ+NMHYZ/mIMs4xo62Y8ZaDFamU=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-8/RbVktAnEWogCVuYrN3CZ/ilDa33fUS6HslBcEUfbc=' 'sha256-pibm0OCJAlyWq8WqTJW52LQnhSMWlrIHQ+y02NMpfPI=' 'sha256-DmJcucYBSgCNVtBBrNeVCExkKYgxKiuZUBL4/lIR/0Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
 <script id="guard">(function(){
   var BAD='iframe,frame,frameset,object,embed,applet,ins,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="adsbox"],[id*="taboola"],[id*="outbrain"],[class*="popunder"],[id*="popunder"]';
   var HOST=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -344,6 +344,14 @@ html.lite body::after,html.lite h1,html.lite .crack,html.lite .bd.vip::after,htm
 html.lite body::after{display:none}
 html.lite .row.glass,html.lite .tools.glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,16,28,.84)!important}
 html.lite #bgf{display:none!important}
+/* mode hemat: video wallpaper tetap penuh layar (bukan strip hitam) */
+html.lite #bg{object-fit:contain!important}
+/* wallpaper: seluruh badan karakter utuh & memenuhi lebar layar (HP portrait diperbesar, bagian pinggir yang kosong dipotong) */
+#bgf{display:none!important}
+#bg{object-fit:contain;object-position:50% 74%}
+@media(orientation:portrait){#bg{transform:scale(1.4);transform-origin:50% 74%}}
+/* pil tab tidak boleh keluar dari bar */
+.sub,.seg{overflow:hidden}
 
 /* gerbang kabut putih-biru buram: dua lapis kabut statis (gradasi lembut, tanpa filter blur) yang memudar dan menyingkap video saat scan berhasil */
 #intro .gate .gs{position:relative;z-index:2;text-shadow:0 2px 14px rgba(5,20,70,.8)}
@@ -414,6 +422,25 @@ h1{background:linear-gradient(100deg,#fff 0%,#9cc9ff 20%,#2f7bff 40%,#fff 60%,#9
 /* animasi judul & logo tidak pernah berhenti (kebal mode hemat / reduced-motion) */
 html h1,html.lite h1{animation:h1wb 5s linear infinite!important}
 html .crack,html.lite .crack{animation:crackfloat 4.5s ease-in-out infinite!important}
+</style>
+<style>
+/* ===== favorit, promo, bagikan, lapor ===== */
+.qrow{display:flex;gap:8px}.qrow #q{flex:1;min-width:0;width:auto}
+.fvb{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,background .2s}
+.fvb:active{transform:scale(.96)}
+.fvb[aria-pressed=true]{color:#f5c542;border-color:#f5c542;background:color-mix(in srgb,#f5c542 16%,var(--field))}
+.btn.ic{font-size:15px;line-height:1;padding:7px 12px}
+.btn.ic[aria-pressed=true]{color:#f5c542;border-color:#f5c542}
+.pl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:2px}
+.pl .pn{font-size:15px;font-weight:800;color:#f5c542}
+.ps{color:var(--mu);text-decoration:line-through;font-size:12.5px}
+.pct{padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(145deg,#ff5f7e,#e0267a)}
+.cd{font-size:12px;font-weight:700;color:var(--dn);font-variant-numeric:tabular-nums}
+.vc .pb{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.vc .vp .ps{color:#5a3b00;margin-right:6px;font-weight:600}
+.vc input[type=datetime-local]{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit}
+.row.hl{border-color:var(--acc);animation:rowhl 1.1s ease 3}
+@keyframes rowhl{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 45%,transparent)}}
 </style>
 </head>
 <body>
@@ -590,7 +617,7 @@ html .crack,html.lite .crack{animation:crackfloat 4.5s ease-in-out infinite!impo
     </div>
     <div class="sub glass" id="sub" data-s="free" role="tablist" aria-label="Jenis cheat"><i aria-hidden="true"></i><b aria-hidden="true"></b><button type="button" role="tab" data-s="free" aria-selected="true">🆓 Cheat Free <em id="nf">0</em></button><button type="button" role="tab" data-s="vip" aria-selected="false">👑 Cheat VIP <em id="nv">0</em></button></div>
     <p class="subnote"><span class="f">Gratis. Ketuk Buka tautan untuk mengunduh.</span><span class="v">Berbayar. Setelah transfer dicek, file atau kunci dikirim lewat WhatsApp.</span></p>
-    <input type="search" id="q" placeholder="Cari berdasarkan nama" aria-label="Cari">
+    <div class="qrow"><input type="search" id="q" placeholder="Cari berdasarkan nama" aria-label="Cari"><button type="button" class="fvb" id="fvB" aria-pressed="false" aria-label="Tampilkan favorit saja" style="display:none">⭐ <b>0</b></button></div>
   </div>
   <section class="tools glass" id="tools" style="margin-top:10px"></section>
   <section class="list" id="list" aria-live="polite"></section>
@@ -778,7 +805,7 @@ const QR_TF="";</script>
     var nm=h('input',{type:'text',placeholder:'Nama kamu',maxlength:'60','aria-label':'Nama'});
     try{nm.value=localStorage.getItem('wa-name')||'';}catch(e){}
     var card=h('div',{cls:'vc glass',role:'dialog','aria-label':'Beli VIP '+a.name},
-      h('div',{cls:'vh'},h('b',{text:'👑 '+a.name}),h('span',{cls:'vp',text:a.price?'Rp'+fmtRp(a.price):'Tanya harga'})),
+      h('div',{cls:'vh'},h('b',{text:'👑 '+a.name}),priceTag(a)),promoBar(a),
       (a.qrUrl||QR_TF)?h('img',{cls:'qr',src:a.qrUrl||QR_TF,alt:'QR pembayaran'}):h('div',{cls:'nq',text:'QR belum tersedia. Hubungi admin lewat WhatsApp untuk bayar.'}),
       (a.qrUrl||QR_TF)?h('div',{cls:'rw'},h('button',{cls:'btn',text:'Perbesar QR',onclick:function(){openImg(a.qrUrl||QR_TF,'QR '+a.name);}}),h('button',{cls:'btn',text:'Simpan QR',onclick:function(){fetch(a.qrUrl||QR_TF).then(function(r){return r.blob();}).then(function(b){save(b,'QR-'+a.name+(b.type==='image/jpeg'?'.jpg':'.png'));});}})):null,
       h('ol',{},h('li',{text:'Scan QR lalu bayar sesuai nominal.'}),h('li',{text:'Isi nama kamu di bawah.'}),h('li',{text:'Tekan tombol hijau, kirim pesan yang sudah terisi, lalu lampirkan screenshot bukti transfer.'})),
@@ -787,7 +814,7 @@ const QR_TF="";</script>
       h('button',{cls:'btn vwa',text:'Sudah transfer, kirim ke admin',onclick:function(){
         var n=nm.value.trim();if(!n){nm.focus();toast('Isi nama dulu.');return;}
         try{localStorage.setItem('wa-name',n);}catch(e){}
-        var t='Halo admin, saya '+n+' sudah transfer untuk cheat VIP.\nItem: '+a.name+'\n'+(a.price?'Nominal: Rp'+fmtRp(a.price)+'\n':'')+'Kode: '+code+'\nBukti transfer saya kirim di chat ini. Mohon dicek ya 🙏';
+        var t='Halo admin, saya '+n+' sudah transfer untuk cheat VIP.\nItem: '+a.name+'\n'+(eff(a).price?'Nominal: Rp'+fmtRp(eff(a).price)+'\n':'')+'Kode: '+code+'\nBukti transfer saya kirim di chat ini. Mohon dicek ya 🙏';
         window.open('https://wa.me/'+WA_NO+'?text='+encodeURIComponent(t),'_blank','noopener');
       }}),
       h('button',{cls:'btn',text:'Tutup',onclick:m.close}));
@@ -797,15 +824,16 @@ const QR_TF="";</script>
     var m=vModal(),qr=a.qrUrl||'',ck=h('input',{type:'checkbox'}),pr=h('input',{type:'text',inputmode:'numeric',placeholder:'Harga Rp, mis. 25000',value:a.price||'','aria-label':'Harga'}),
         pv=h('div',{}),fi=h('input',{type:'file',accept:'image/*',hidden:'hidden'});
     ck.checked=!!a.vip;
+    var op=h('input',{type:'text',inputmode:'numeric',placeholder:'Harga normal (dicoret), mis. 50000','aria-label':'Harga normal',value:a.oldPrice||''}),pe=h('input',{type:'datetime-local','aria-label':'Promo berakhir',value:toLocalDT(a.promoEnd)});
     function pvr(){pv.innerHTML='';pv.appendChild(qr?h('img',{cls:'qr',src:qr,alt:'QR'}):h('div',{cls:'nq',text:'Belum ada QR. Upload gambar QR pembayaranmu.'}));}
     pvr();
     fi.onchange=async function(){var d=await qrData(fi.files[0]);if(d){qr=d;pvr();}else toast('Gambar tidak bisa dibaca.');fi.value='';};
     m.el.appendChild(h('div',{cls:'vc glass',role:'dialog','aria-label':'Atur VIP'},
       h('div',{cls:'vh'},h('b',{text:'Atur VIP: '+a.name})),
-      h('label',{cls:'ck'},ck,' Tandai sebagai cheat VIP'),pr,pv,fi,
+      h('label',{cls:'ck'},ck,' Tandai sebagai cheat VIP'),pr,h('div',{cls:'mt',text:'Opsional: isi harga normal agar tampil dicoret, dan batas waktu promo. Setelah promo habis, harga otomatis kembali ke harga normal.'}),op,pe,pv,fi,
       h('div',{cls:'rw'},h('button',{cls:'btn',text:qr?'Ganti QR':'Upload QR',onclick:function(){fi.click();}}),h('button',{cls:'btn d',text:'Hapus QR',onclick:function(){qr='';pvr();}})),
       h('div',{cls:'rw'},h('button',{cls:'btn p',text:'Simpan',onclick:async function(){
-        try{await sdb.collection('apps').doc(a.id).update({vip:ck.checked,price:pr.value.replace(/\D/g,''),qrUrl:qr,url:ck.checked?'':a.url});toast('VIP tersimpan. Unduh apps.json lalu upload ke GitHub.');m.close();}
+        var np=pr.value.replace(/\D/g,''),no=op.value.replace(/\D/g,'');if(no&&np&&+no<=+np){toast('Harga normal harus lebih besar dari harga promo.');return;}try{await sdb.collection('apps').doc(a.id).update({vip:ck.checked,price:np,oldPrice:no,promoEnd:pe.value?new Date(pe.value).getTime():0,qrUrl:qr,url:ck.checked?'':a.url});toast('VIP tersimpan. Unduh apps.json lalu upload ke GitHub.');m.close();}
         catch(e){toast('Gagal menyimpan.');}
       }}),h('button',{cls:'btn',text:'Batal',onclick:m.close}))));
   }
@@ -818,6 +846,7 @@ const QR_TF="";</script>
     $('stat').textContent=isOwner?tgl+' · '+files.length+' file, '+size(tot)+' terpakai':tgl;
     $('nf').textContent=nF;$('nv').textContent=nV;
     $('sub').style.display=tab==='app'?'':'none';subX(sub);
+    (function(){var fb=$('fvB');fb.style.display=tab==='app'?'':'none';fb.setAttribute('aria-pressed',String(favOnly));fb.querySelector('b').textContent=apps.filter(function(a){return favs.indexOf(a.id)>-1;}).length;})();
     Array.prototype.forEach.call(document.querySelectorAll('#sub button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-s')===sub));});
     var ql=q.toLowerCase();
     if(tab==='file'){
@@ -832,17 +861,90 @@ const QR_TF="";</script>
       });
     }else{
       var isV=sub==='vip',inSub=apps.filter(function(a){return !!a.vip===isV;}).length;
-      var B=apps.filter(function(a){return !!a.vip===isV&&a.name.toLowerCase().indexOf(ql)>-1;}).sort(function(a,b){return b.at-a.at;});
-      if(!B.length){L.appendChild(inSub?empty('Tidak ada hasil','Coba kata kunci lain.'):empty(isV?'Belum ada cheat VIP':'Belum ada cheat free',isOwner?'Isi formulir di atas untuk menambah cheat '+(isV?'VIP':'free')+'.':'Belum ada yang dibagikan di sini.'));return;}
+      var B=apps.filter(function(a){return !!a.vip===isV&&a.name.toLowerCase().indexOf(ql)>-1&&(!favOnly||favs.indexOf(a.id)>-1);}).sort(function(a,b){var x=favs.indexOf(a.id)>-1,y=favs.indexOf(b.id)>-1;if(x!==y)return x?-1:1;return b.at-a.at;});
+      if(!B.length){if(favOnly){L.appendChild(empty('Belum ada favorit','Ketuk ☆ pada aplikasi untuk menandainya.'));return;}L.appendChild(inSub?empty('Tidak ada hasil','Coba kata kunci lain.'):empty(isV?'Belum ada cheat VIP':'Belum ada cheat free',isOwner?'Isi formulir di atas untuk menambah cheat '+(isV?'VIP':'free')+'.':'Belum ada yang dibagikan di sini.'));return;}
       B.forEach(function(a){
-        var meta=[a.vip?'VIP'+(a.price?' Rp'+fmtRp(a.price):''):'',a.ver?'v'+a.ver:'',a.note,a.fname?a.fname+' ('+size(a.fsize)+')':'',when(a.at)].filter(Boolean).join(', ');
-        L.appendChild(h('div',{cls:'row glass',style:'border-radius:16px'},a.imgUrl?picUrl(a.imgUrl,a.name):(a.vip?h('div',{cls:'bd vip',text:'VIP'}):badge('APP')),
-          h('div',{cls:'inf'},nameEl('apps',a),h('div',{cls:'mt',text:meta})),
-          h('div',{cls:'act'},isOwner?h('button',{cls:'btn',text:'Ubah nama',onclick:function(){startEdit('apps',a);}}):null,isOwner?imgBtn(a):null,isOwner?h('button',{cls:'btn',text:a.vip?'Atur VIP':'Jadikan VIP',onclick:function(){vipEdit(a);}}):null,a.vip?h('button',{cls:'btn p',text:'Beli VIP',onclick:function(){buyVip(a);}}):null,https(a.url)&&(!a.vip||isOwner)?h('a',{cls:'btn',href:a.url,target:'_blank',rel:'noopener',text:'Buka tautan'}):null,
+        var meta=[a.vip?'VIP':'',a.ver?'v'+a.ver:'',a.note,a.fname?a.fname+' ('+size(a.fsize)+')':'',when(a.at)].filter(Boolean).join(', ');
+        L.appendChild(h('div',{cls:'row glass','data-id':a.id,style:'border-radius:16px'},a.imgUrl?picUrl(a.imgUrl,a.name):(a.vip?h('div',{cls:'bd vip',text:'VIP'}):badge('APP')),
+          h('div',{cls:'inf'},nameEl('apps',a),h('div',{cls:'mt',text:meta}),a.vip?priceLine(a):null),
+          h('div',{cls:'act'},favBtn(a),shareBtn(a),isOwner?h('button',{cls:'btn',text:'Ubah nama',onclick:function(){startEdit('apps',a);}}):null,isOwner?imgBtn(a):null,isOwner?h('button',{cls:'btn',text:a.vip?'Atur VIP':'Jadikan VIP',onclick:function(){vipEdit(a);}}):null,a.vip?h('button',{cls:'btn p',text:'Beli VIP',onclick:function(){buyVip(a);}}):null,https(a.url)&&(!a.vip||isOwner)?h('a',{cls:'btn',href:a.url,target:'_blank',rel:'noopener',text:'Buka tautan'}):null,(!a.vip&&https(a.url))?reportBtn(a):null,
             a.blob?h('button',{cls:'btn',text:'Unduh',onclick:function(){save(a.blob,a.fname||a.name);}}):null,
             isOwner?h('button',{cls:'btn d'+(armed==='a'+a.id?' arm':''),text:armed==='a'+a.id?'Yakin?':'Hapus',onclick:function(){arm('a'+a.id,function(){remove('apps',a.id);});}}):null)));
       });
     }
+  }
+
+  /* ===== favorit, promo, bagikan, lapor link mati ===== */
+  function lsj(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+  var favs=lsj('cac-fav',[]),favOnly=false;
+  if(!Array.isArray(favs))favs=[];
+  $('fvB').onclick=function(){favOnly=!favOnly;renderList();};
+  function toggleFav(id){
+    var i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);
+    try{localStorage.setItem('cac-fav',JSON.stringify(favs));}catch(e){}
+    toast(i>-1?'Dihapus dari favorit':'Ditambahkan ke favorit ⭐');renderList();
+  }
+  function favBtn(a){var on=favs.indexOf(a.id)>-1;
+    return h('button',{cls:'btn ic','aria-pressed':String(on),'aria-label':on?'Hapus dari favorit':'Tandai favorit',text:on?'★':'☆',onclick:function(){toggleFav(a.id);}});}
+  function siteBase(){return location.href.split('#')[0];}
+  function copyLink(u){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('Link disalin. Tempel di WhatsApp atau grup.');},function(){toast('Salin link: '+u);});}
+    else window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank','noopener');
+  }
+  function shareApp(a){
+    var u=siteBase()+'#a='+a.id;
+    if(navigator.share){navigator.share({title:a.name+' - CHEAT AND CRACK',text:'Cek '+a.name+' di CHEAT AND CRACK',url:u}).catch(function(e){if(e&&e.name==='AbortError')return;copyLink(u);});return;}
+    copyLink(u);
+  }
+  function shareBtn(a){return h('button',{cls:'btn','aria-label':'Bagikan '+a.name,text:'🔗 Bagikan',onclick:function(){shareApp(a);}});}
+  function reportApp(a){
+    var t='Halo admin, link *'+a.name+'*'+(a.ver?' (v'+a.ver+')':'')+' sepertinya sudah mati / tidak bisa dibuka.\nMohon dicek dan diperbarui ya 🙏\n\nTautan: '+siteBase()+'#a='+a.id;
+    window.open('https://wa.me/'+WA_NO+'?text='+encodeURIComponent(t),'_blank','noopener');
+  }
+  function reportBtn(a){return h('button',{cls:'btn',text:'⚠️ Lapor link mati',onclick:function(){reportApp(a);}});}
+
+  /* harga coret + promo berbatas waktu */
+  function eff(a){
+    var p=+String(a.price||'').replace(/\D/g,'')||0,o=+String(a.oldPrice||'').replace(/\D/g,'')||0,e=+a.promoEnd||0,now=Date.now();
+    if(o>p&&p>0){if(e&&e<=now)return {price:o,old:0,end:0};return {price:p,old:o,end:e>now?e:0};}
+    return {price:p,old:0,end:0};
+  }
+  function fmtLeft(ms){var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60,p=function(n){return n<10?'0'+n:''+n;};return d>0?d+' hari '+hh+' jam':p(hh)+':'+p(m)+':'+p(ss);}
+  function toLocalDT(t){if(!+t)return '';var d=new Date(+t),p=function(n){return n<10?'0'+n:''+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
+  function cdEl(end){var e=h('span',{cls:'cd','data-end':String(end)});e.textContent='⏳ Promo berakhir dalam '+fmtLeft(end-Date.now());return e;}
+  function pctOff(f){return '-'+Math.round((1-f.price/f.old)*100)+'%';}
+  function priceTag(a){var f=eff(a),s=h('span',{cls:'vp'});if(f.old)s.appendChild(h('s',{cls:'ps',text:'Rp'+fmtRp(f.old)}));s.appendChild(document.createTextNode(f.price?'Rp'+fmtRp(f.price):'Tanya harga'));return s;}
+  function promoBar(a){var f=eff(a);if(!f.old)return null;return h('div',{cls:'pb'},h('span',{cls:'pct',text:pctOff(f)}),f.end?cdEl(f.end):h('span',{cls:'mt',text:'Harga promo'}));}
+  function priceLine(a){var f=eff(a);
+    return h('div',{cls:'pl'},f.old?h('s',{cls:'ps',text:'Rp'+fmtRp(f.old)}):null,h('b',{cls:'pn',text:f.price?'Rp'+fmtRp(f.price):'Tanya harga'}),f.old?h('span',{cls:'pct',text:pctOff(f)}):null,f.end?cdEl(f.end):null);}
+  setInterval(function(){
+    var L=document.querySelectorAll('.cd');if(!L.length)return;
+    var now=Date.now(),exp=false;
+    Array.prototype.forEach.call(L,function(e){
+      var left=(+e.getAttribute('data-end'))-now;
+      if(left<=0){if(e.closest('#list'))exp=true;else e.textContent='Promo berakhir';}
+      else e.textContent='⏳ Promo berakhir dalam '+fmtLeft(left);
+    });
+    if(exp)renderList();
+  },1000);
+
+  /* buka aplikasi dari link yang dibagikan (#a=ID) */
+  function focusShared(){
+    var m=/^#a=([\w-]+)$/.exec(location.hash);if(!m)return;
+    var id=m[1],a=apps.filter(function(x){return x.id===id;})[0];if(!a)return;
+    q='';favOnly=false;$('q').value='';
+    if(tab!=='app')goTab('app');
+    goSub(a.vip?'vip':'free');renderList();
+    var n=0,iv=setInterval(function(){
+      if(++n>200){clearInterval(iv);return;}
+      if(window.__introBusy)return;
+      clearInterval(iv);
+      setTimeout(function(){
+        var el=document.querySelector('.row[data-id="'+id+'"]');if(!el)return;
+        el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');
+        setTimeout(function(){el.classList.remove('hl');},3600);
+      },700);
+    },300);
   }
 
   /* wallpaper */
@@ -856,18 +958,18 @@ const QR_TF="";</script>
   }
   function wpPrep(){
     if(window.__wpUrl||window.__wpP)return;
-    function put(u){var v=$('bg'),vf=$('bgf');if(v.getAttribute('src'))return;[v,vf].forEach(function(x){x.src=u;x.addEventListener('canplay',function f(){x.removeEventListener('canplay',f);if(window.__introBusy)x.pause();});});}
+    function put(u){var v=$('bg');if(v.getAttribute('src'))return;[v].forEach(function(x){x.src=u;x.addEventListener('canplay',function f(){x.removeEventListener('canplay',f);if(window.__introBusy)x.pause();});});}
     try{window.__wpP=fetch(WPV).then(function(r){return r.blob();}).then(function(bl){window.__wpUrl=URL.createObjectURL(bl);put(window.__wpUrl);}).catch(function(){});}catch(e){}
   }
   function setWp(id){
     var w=WP.filter(function(x){return x.id===id;})[0]||WP[3];cur=w.id;
-    document.body.style.background=w.bg;document.documentElement.style.background=w.bg;document.documentElement.setAttribute('data-theme',w.th);
+    document.body.style.background=(w.id==='anime')?'transparent':w.bg;document.documentElement.style.background=w.bg;document.documentElement.setAttribute('data-theme',w.th);
     var v=$('bg'),vf=$('bgf');
     if(cur==='anime'&&window.__introBusy){window.__afterIntro=function(){window.__afterIntro=null;setWp('anime');};wpPrep();}
     else if(cur==='anime'){
-      if(!v.getAttribute('src')){var bu=window.__wpUrl||wpUrl();v.src=bu;vf.src=bu;}
-      v.style.display='block';vf.style.display='block';
-      [vf,v].forEach(function(x){var p=x.play();if(p&&p.catch)p.catch(function(){});});
+      if(!v.getAttribute('src')){var bu=window.__wpUrl||wpUrl();v.src=bu;}
+      v.style.display='block';vf.style.display='none';
+      [v].forEach(function(x){var p=x.play();if(p&&p.catch)p.catch(function(){});});
     }else{v.style.display='none';vf.style.display='none';v.pause();vf.pause();}
     try{localStorage.setItem('cac-wp3',cur);}catch(e){}
     var c=$('wps');c.innerHTML='';
@@ -993,9 +1095,23 @@ const QR_TF="";</script>
   document.addEventListener('pointerdown',function(){var a=$('bg'),b=$('bgf');if(a.style.display!=='block'||window.__introBusy)return;[b,a].forEach(function(x){if(x.paused){var r=x.play();if(r&&r.catch)r.catch(function(){});}});},{passive:true});
 
   setWp(cur);
+  /* wallpaper anime harus selalu berputar: paksa putar kalau browser/viewer menjedanya */
+  (function(){
+    function kick(){
+      if(cur!=='anime'||window.__introBusy||document.hidden)return;
+      ['bg'].forEach(function(id){var x=$(id);if(!x||!x.getAttribute('src'))return;
+        x.muted=true;x.loop=true;x.setAttribute('playsinline','');
+        if(x.style.display==='none')x.style.display='block';
+        if(x.paused||x.ended){var p=x.play();if(p&&p.catch)p.catch(function(){});}});
+    }
+    ['pointerdown','touchstart','touchend','click','scroll'].forEach(function(e){document.addEventListener(e,kick,{passive:true,capture:true});});
+    document.addEventListener('visibilitychange',kick);
+    ['bg','bgf'].forEach(function(id){var x=$(id);if(!x)return;['pause','ended','canplay','loadeddata','stalled','suspend'].forEach(function(ev){x.addEventListener(ev,function(){setTimeout(kick,150);});});});
+    setInterval(kick,1500);setTimeout(kick,300);
+  })();
   var sharedList=[],baseStr='[]';
   function exportJson(){
-    var out=apps.map(function(a){return {id:a.id,name:a.name,ver:a.ver||'',url:a.url||'',note:a.note||'',imgUrl:a.imgUrl||'',vip:!!a.vip,price:a.price||'',qrUrl:a.qrUrl||'',at:a.at||Date.now()};});
+    var out=apps.map(function(a){return {id:a.id,name:a.name,ver:a.ver||'',url:a.url||'',note:a.note||'',imgUrl:a.imgUrl||'',vip:!!a.vip,price:a.price||'',oldPrice:a.oldPrice||'',promoEnd:a.promoEnd||0,qrUrl:a.qrUrl||'',at:a.at||Date.now()};});
     save(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),'apps.json');
     toast('apps.json terunduh. Upload ke GitHub.');
   }
@@ -1074,7 +1190,7 @@ const QR_TF="";</script>
       try{var d=JSON.parse(localStorage.getItem('cac-draft')||'null');if(d&&d.base===baseStr&&Array.isArray(d.list))sharedList=d.list;}catch(e){}
     }
     apps=sharedList;
-    renderTools();renderList();
+    renderTools();renderList();focusShared();
     /* PEMBARUAN OTOMATIS: file baru yang diunggah langsung masuk tanpa refresh manual */
     (function(){
       var INT=30000,busy=false,sig0=null;
@@ -1138,6 +1254,11 @@ const QR_TF="";</script>
 #waP .qrw{width:200px;max-width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;border-radius:16px;cursor:zoom-in}
 #waP .nt{color:var(--mu);font-size:12px;line-height:1.4;margin:0}
 #waS{justify-content:center;background:linear-gradient(145deg,#25d366,#0e9f6e)!important;color:#fff!important;padding:12px 18px}
+#waP .ch{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .15s}
+#waP .ch:hover{border-color:#25d366}#waP .ch:active{transform:scale(.98)}
+#waP .ch .av{font-size:20px}
+#waP .ch .tx{flex:1;min-width:0}
+#waP .ch .go{color:var(--mu);font-size:22px;line-height:1}
 @media(prefers-reduced-motion:reduce){#wa.on #waP{animation:none}}
 </style>
 <div id="wa">
@@ -1160,6 +1281,11 @@ const QR_TF="";</script>
       <p class="nt tf">Setelah WhatsApp terbuka, kirim juga screenshot bukti transfer di chat ya.</p>
       <button class="btn p" id="waS" type="submit">Kirim lewat WhatsApp</button>
     </form>
+    <a class="ch" id="waC" href="https://whatsapp.com/channel/0029VbE6xi9IHphGiLLsMF1L" target="_blank" rel="noopener noreferrer" aria-label="Gabung saluran WhatsApp">
+      <span class="av" aria-hidden="true">📢</span>
+      <span class="tx"><b>Saluran WhatsApp</b><small>Gabung untuk info update terbaru</small></span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
   </section>
   <button id="waF" type="button" aria-label="Chat admin via WhatsApp" aria-expanded="false" aria-controls="waP">
     <svg class="w" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.800s.7-2 .9-2.300c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.300Z"/></svg>
@@ -1178,6 +1304,7 @@ const QR_TF="";</script>
       var t=document.createElement('p');t.className='nt';t.style.textAlign='center';t.textContent='Scan QR ini untuk transfer ke admin, lalu isi data di bawah.';q.appendChild(t);}
     else{var t2=document.createElement('p');t2.className='nt';t2.textContent='QR transfer belum dipasang. Tanya admin lewat chat untuk nomor pembayaran.';q.appendChild(t2);}})();
   try{$('waN').value=localStorage.getItem('wa-name')||'';}catch(e){}
+  $('waC').addEventListener('click',function(){try{localStorage.setItem('ch-joined','1');}catch(e){}});
   P.querySelectorAll('.tp button').forEach(function(b){b.onclick=function(){
     mode=b.dataset.k;P.classList.toggle('tr',mode==='tf');
     P.querySelectorAll('.tp button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
@@ -1197,6 +1324,59 @@ const QR_TF="";</script>
     }
     window.open('https://wa.me/'+NO+'?text='+encodeURIComponent(t),'_blank','noopener');
   };
+})();
+</script>
+<style>
+/* ===== popup saluran WhatsApp ===== */
+#ch{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,6,12,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#ch.on{display:flex;animation:chF .25s ease}
+#ch .chc{position:relative;width:min(380px,100%);border-radius:28px;padding:28px 22px 20px;text-align:center;display:grid;gap:12px;justify-items:center;animation:chP .4s cubic-bezier(.34,1.4,.5,1)}
+#ch .chc>*{position:relative;z-index:2}
+#ch .chi{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#25d366,#0e9f6e);box-shadow:0 14px 30px -10px rgba(37,211,102,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+#ch .chi svg{width:34px;height:34px}
+#ch h2{margin:4px 0 0;font-size:22px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+#ch p{margin:0;color:var(--mu);font-size:14px}
+#ch .chb{display:inline-flex;justify-content:center;align-items:center;width:100%;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+#ch .chb:hover{filter:brightness(1.12);transform:translateY(-1px)}#ch .chb:active{transform:scale(.97)}
+#ch .chb.p{background:linear-gradient(145deg,#25d366,#0e9f6e);color:#fff;border-color:transparent;box-shadow:0 12px 28px -10px rgba(37,211,102,.75)}
+#ch .chc>.chx{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+@keyframes chF{from{opacity:0}to{opacity:1}}
+@keyframes chP{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+</style>
+<div id="ch" role="dialog" aria-modal="true" aria-labelledby="chT" aria-hidden="true">
+  <div class="chc glass">
+    <button type="button" class="chx" id="chX" aria-label="Tutup">&#10005;</button>
+    <div class="chi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.800s.7-2 .9-2.300c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.300Z"/></svg></div>
+    <h2 id="chT">Gabung Saluran WhatsApp</h2>
+    <p>Dapatkan info update cheat dan aplikasi terbaru langsung di WhatsApp kamu. Ketuk tombol di bawah untuk masuk.</p>
+    <a id="chJ" class="chb p" href="https://whatsapp.com/channel/0029VbE6xi9IHphGiLLsMF1L" target="_blank" rel="noopener noreferrer">Gabung Saluran</a>
+    <button type="button" class="chb" id="chL">Nanti saja</button>
+  </div>
+</div>
+<script>
+(function(){
+  var d=document,box=d.getElementById('ch');
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
+  if(!box||st('ch-joined')||ss('ch-seen'))return;
+  function esc(e){if(e.key==='Escape')hide();}
+  function hide(){box.classList.remove('on');box.setAttribute('aria-hidden','true');d.removeEventListener('keydown',esc);}
+  function show(){
+    if(location.hash==='#admin'||d.body.classList.contains('owner')||d.body.classList.contains('maint'))return;
+    ss('ch-seen','1');
+    box.classList.add('on');box.setAttribute('aria-hidden','false');
+    d.addEventListener('keydown',esc);
+    try{d.getElementById('chJ').focus({preventScroll:true});}catch(e){}
+  }
+  d.getElementById('chX').onclick=hide;
+  d.getElementById('chL').onclick=hide;
+  box.onclick=function(e){if(e.target===box)hide();};
+  d.getElementById('chJ').addEventListener('click',function(){st('ch-joined','1');setTimeout(hide,200);});
+  var n=0,iv=setInterval(function(){
+    if(++n>600){clearInterval(iv);return;}
+    if(window.__introBusy)return;
+    clearInterval(iv);setTimeout(show,1500);
+  },300);
 })();
 </script>
 </body>
