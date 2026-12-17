@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-lzt2LuOn369+rmEuHqwNsxp/KL19i0C6Z0yT/rn2fOc=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-tJo1jV2HSewxyDekUxtkwQT79X1zAJtPi1pTa1YzqLk=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-lzt2LuOn369+rmEuHqwNsxp/KL19i0C6Z0yT/rn2fOc=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-OOkFwAn3mr0F2jZHv/g8iRsgz8Ktq7mvbLAUusustMo=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
 <script id="guard">(function(){
   var BAD='iframe,frame,frameset,object,embed,applet,ins,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="adsbox"],[id*="taboola"],[id*="outbrain"],[class*="popunder"],[id*="popunder"]';
   var HOST=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -197,11 +197,11 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 
 #intro .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,12px);pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,12,.6),rgba(0,0,12,.25) 75%);opacity:0;transition:opacity .6s ease}
 #intro .tt.on{opacity:1}
-#intro .tl{display:flex;filter:drop-shadow(0 0 20px rgba(70,150,255,.85)) drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+#intro .tl{display:flex;filter:drop-shadow(0 0 16px rgba(70,150,255,.8));transform:translateZ(0)}
 #intro .tl span{display:inline-block;font:900 clamp(46px,13vw,150px)/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;
   background:linear-gradient(100deg,#ffffff 0%,#bfe6ff 18%,#4aa8ff 38%,#1f5fff 50%,#4aa8ff 62%,#bfe6ff 82%,#ffffff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45);
   opacity:0;transform:translateY(40px) scale(.6) rotate(-6deg);background-position:calc(var(--i)*9%) 0}
-#intro .tt.on .tl span{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards,shine 4s linear infinite;animation-delay:calc(var(--i)*.07s),0s}
+#intro .tt.on .tl span{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*.07s);will-change:transform,opacity}
 @keyframes shine{from{background-position:calc(var(--i)*9%) 0}to{background-position:calc(var(--i)*9% + 300%) 0}}
 #intro .tl.and span{font-size:clamp(20px,5.5vw,56px);letter-spacing:.35em;margin-right:-.35em;-webkit-text-stroke:0}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -396,6 +396,16 @@ html.lite #intro .gate.ok .fp::after{display:none}
 #intro .gate::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:none}
 @media(prefers-reduced-motion:reduce){#intro .gate .gbl i{animation:none}}
 #intro .gate>.gt,#intro .gate>.fp,#intro .gate>.gs{position:relative;z-index:1}
+/* layar maintenance */
+body.maint main,body.maint #waF,body.maint #waP{display:none!important}
+#maint{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#000;overflow:hidden}
+#maint::before{content:"";position:absolute;width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(31,95,255,.5),transparent)}
+#maint::after{content:"";position:absolute;width:50vmax;height:50vmax;right:-18vmax;bottom:-18vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(34,167,255,.4),transparent)}
+#maint .mi{position:relative;z-index:1;max-width:340px;display:flex;flex-direction:column;gap:10px;align-items:center}
+#maint .mg{font-size:56px;line-height:1;filter:drop-shadow(0 0 16px rgba(70,150,255,.8))}
+#maint h2{margin:0;font:900 clamp(26px,8vw,40px)/1.1 "Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(100deg,#fff,#4aa8ff 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#maint p{margin:0;color:rgba(255,255,255,.8);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+#maint small{color:rgba(255,255,255,.5);font:600 12px "Plus Jakarta Sans",system-ui,sans-serif}
 /* judul RGB putih-biru + logo crack bergerak */
 h1{background:linear-gradient(100deg,#fff 0%,#9cc9ff 20%,#2f7bff 40%,#fff 60%,#9cc9ff 80%,#2f7bff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:h1wb 5s linear infinite}
 @keyframes h1wb{to{background-position:-250% 0}}
@@ -1013,6 +1023,13 @@ const QR_TF="";</script>
     }
     isOwner=location.hash==='#admin'&&await adminOk();
     document.body.classList.toggle('owner',isOwner);
+    /* MODE MAINTENANCE: ubah ke false untuk membuka situs kembali. Admin (#admin + password) tetap bisa masuk dan kirim/kelola file. */
+    var MAINT=true;
+    if(MAINT&&!isOwner){
+      document.body.classList.add('maint');
+      var mo=h('div',{id:'maint',role:'alert'},h('div',{cls:'mi'},h('div',{cls:'mg',text:'🛠️'}),h('h2',{text:'Sedang Maintenance'}),h('p',{text:'Server sedang dalam perbaikan. Silakan kembali lagi nanti.'}),h('small',{text:'— kýmmo and dewa'})));
+      document.body.appendChild(mo);
+    }
     if(!isOwner)tab='app';
     if(isOwner)showDevice();
     var EMBED=[
