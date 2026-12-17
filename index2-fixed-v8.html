@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-lzt2LuOn369+rmEuHqwNsxp/KL19i0C6Z0yT/rn2fOc=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-OOkFwAn3mr0F2jZHv/g8iRsgz8Ktq7mvbLAUusustMo=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RXJ3Tr+O4nB56CAuCLWWAAsE7RcQ1gIfctgLl2Mj+38=' 'sha256-twn9TqxWzjM2ElxpHZ+NMHYZ/mIMs4xo62Y8ZaDFamU=' 'sha256-ukgAXvLKapXeogd8MuijJ8pH65r85jExpWWRWhEKzZ4=' 'sha256-HMeGgmGpNqsOkQPuZZExfOQfRmxnHy4/Rz3tmTDtlVc=' 'sha256-f15srGCyxa5lXvqSeFYoTdvOVHIPgAVgwKQwfd2iGk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https:; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'"><style id="noads">ins,iframe,frame,object,embed,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="popunder"],[id*="popunder"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important}</style>
 <script id="guard">(function(){
   var BAD='iframe,frame,frameset,object,embed,applet,ins,[class*="adsbygoogle"],[id^="google_ads"],[id*="aswift"],[class*="adsbox"],[id*="taboola"],[id*="outbrain"],[class*="popunder"],[id*="popunder"]';
   var HOST=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -435,6 +435,10 @@ html .crack,html.lite .crack{animation:crackfloat 4.5s ease-in-out infinite!impo
   var d=document,root=d.documentElement,box=d.getElementById('intro');
   function rmEb(){var e=d.getElementById('eb');if(e)e.remove();}
   if(!box){window.__introBusy=false;rmEb();return;}
+  // refresh / muat ulang halaman: langsung ke web, tanpa scan dan intro
+  var isReload=false;
+  try{var nv=performance.getEntriesByType('navigation')[0];isReload=!!(nv&&nv.type==='reload')||(performance.navigation&&performance.navigation.type===1);}catch(e){}
+  if(isReload){var iv0=d.getElementById('ivdata');if(iv0)iv0.remove();box.remove();window.__introBusy=false;rmEb();return;}
   // gerbang jempol SELALU muncul: tidak ada lewati-otomatis, tidak ada tombol lewati sebelum scan selesai
   function markSeen(){try{sessionStorage.setItem('cac-intro','1');}catch(e){}}
   var v=d.getElementById('iv'),snd=d.getElementById('iSnd'),bar=d.getElementById('ip'),tt=d.getElementById('tt');
@@ -1024,7 +1028,7 @@ const QR_TF="";</script>
     isOwner=location.hash==='#admin'&&await adminOk();
     document.body.classList.toggle('owner',isOwner);
     /* MODE MAINTENANCE: ubah ke false untuk membuka situs kembali. Admin (#admin + password) tetap bisa masuk dan kirim/kelola file. */
-    var MAINT=true;
+    var MAINT=false;
     if(MAINT&&!isOwner){
       document.body.classList.add('maint');
       var mo=h('div',{id:'maint',role:'alert'},h('div',{cls:'mi'},h('div',{cls:'mg',text:'🛠️'}),h('h2',{text:'Sedang Maintenance'}),h('p',{text:'Server sedang dalam perbaikan. Silakan kembali lagi nanti.'}),h('small',{text:'— kýmmo and dewa'})));
@@ -1071,6 +1075,39 @@ const QR_TF="";</script>
     }
     apps=sharedList;
     renderTools();renderList();
+    /* PEMBARUAN OTOMATIS: file baru yang diunggah langsung masuk tanpa refresh manual */
+    (function(){
+      var INT=30000,busy=false,sig0=null;
+      function sig(r){return (r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'')+'|'+(r.headers.get('content-length')||'');}
+      async function pollApps(){
+        if(isOwner)return; // admin sedang mengedit: jangan timpa draft
+        try{
+          var r=await fetch('apps.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+          var j=await r.json();if(j&&j.apps)j=j.apps;if(!Array.isArray(j)||!j.length)return;
+          j.forEach(function(a,n){if(!a.id)a.id='a'+n;});
+          var str=JSON.stringify(j);if(str===baseStr)return;
+          baseStr=str;sharedList=j;apps=sharedList;renderTools();renderList();
+          try{toast('Daftar diperbarui');}catch(e){}
+        }catch(e){}
+      }
+      async function pollPage(){
+        if(isOwner)return;
+        try{
+          var r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});if(!r.ok)return;
+          var g=sig(r);if(g==='||')return;
+          if(sig0===null){sig0=g;return;}
+          if(g!==sig0){try{toast('Pembaruan ditemukan, memuat ulang…');}catch(e){}setTimeout(function(){location.reload();},1500);}
+        }catch(e){}
+      }
+      async function tick(){
+        if(busy||document.hidden||window.__introBusy)return;busy=true;
+        try{await pollApps();await pollPage();}finally{busy=false;}
+      }
+      setInterval(tick,INT);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+      window.addEventListener('online',tick);
+      setTimeout(tick,3000);
+    })();
     if(isOwner)openDb().then(function(d){DB=d;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}return loadAll();}).then(function(){renderTools();renderList();}).catch(function(){toast('Penyimpanan file di browser tidak tersedia.');});
   })();
 })();
